@@ -1,0 +1,15 @@
+{
+  "ciclo": "MBA - Ciclo I",
+  "drive": "https://drive.google.com/drive/folders/1nqsxW5OAiqYdoUMyPsXXbkZnAxJP3DjY?usp=sharing",
+  "profesor": "Gustavo Cruz Rivas",
+  "area": "Economía",
+  "descripcion": "El curso introduce los fundamentos de la microeconomía para analizar el comportamiento de los agentes económicos y el funcionamiento de los mercados. Aborda temas como demanda, oferta, elasticidades, costos y precios, con aplicaciones a la gestión empresarial",
+  "icono": "report-money",
+  "tips": [
+    "Asiste y toma apuntes de cada clase.",
+    "Resuelve ejercicios de oferta, demanda y elasticidades.",
+    "Relaciona la teoría con casos reales de mercado."
+  ],
+  "titulo": "Economía de la Gestión",
+  "universidad": "Universidad del Pacífico"
+}
