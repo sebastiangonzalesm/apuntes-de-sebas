@@ -40,6 +40,8 @@ const cursos = defineCollection({
     profesor: z.string().default('Por confirmar'),
     ciclo: z.string().default(''),
     universidad: z.string().default(''),
+    // true = curso del MBA. Activa el filtro "MBA" en /apuntes, sin importar el área.
+    mba: z.boolean().default(false),
     // Descripción corta (2-4 líneas): de qué trata el curso.
     descripcion: z.string().nullish(),
     tips: z.array(z.string()).default([]),

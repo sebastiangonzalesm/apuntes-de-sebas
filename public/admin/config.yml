@@ -80,6 +80,12 @@ collections:
         widget: string
         required: false
         default: Universidad del Pacífico
+      - name: mba
+        label: ¿Es un curso del MBA?
+        widget: boolean
+        required: false
+        default: false
+        hint: 'Actívalo si el curso es del MBA. Aparecerá en el filtro "MBA" de /apuntes, sea del área que sea.'
       - name: tips
         label: Tips para sobrevivir el curso
         widget: list

@@ -6,5 +6,6 @@
   "icono": "scale",
   "ciclo": "MBA - Ciclo II",
   "area": "Humanidades",
-  "descripcion": "Aprenderás las leyes y normas básicas que afectan a las empresas, para que quienes las dirigen sepan qué pueden y no pueden hacer."
+  "descripcion": "Aprenderás las leyes y normas básicas que afectan a las empresas, para que quienes las dirigen sepan qué pueden y no pueden hacer.",
+  "mba": true
 }

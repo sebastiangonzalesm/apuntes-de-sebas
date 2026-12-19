@@ -6,5 +6,6 @@
   "area": "Administración",
   "ciclo": "MBA - Ciclo II",
   "icono": "users-group",
-  "descripcion": "Aprenderás a manejar al personal de una empresa en la era digital, donde la tecnología cambia cómo trabajamos."
+  "descripcion": "Aprenderás a manejar al personal de una empresa en la era digital, donde la tecnología cambia cómo trabajamos.",
+  "mba": true
 }

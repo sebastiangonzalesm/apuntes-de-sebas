@@ -26,6 +26,7 @@ const colorTexto = textoSobre(curso.color);
   data-titulo={curso.titulo.toLowerCase()}
   data-area={curso.area}
   data-profesor={curso.profesor}
+  data-mba={curso.mba ? 'true' : 'false'}
 >
   <span class="curso-card__icono" style={`background:${curso.color}; color:${colorTexto};`}>
     <TablerIcon name={`tabler:${curso.icono}`} class="curso-card__glyph" />

@@ -9,6 +9,7 @@ const cursos = await cargarCursos();
 const areas = obtenerAreas(cursos);
 const profesores = obtenerProfesores(cursos);
 const total = cursos.length;
+const hayMba = cursos.some((c) => c.mba);
 ---
 
 <Base
@@ -46,6 +47,15 @@ const total = cursos.length;
       <!-- Filtros por área -->
       <div class="filtros" role="group" aria-label="Filtrar por área">
         <button class="chip chip--activo" type="button" data-area="">Todas</button>
+        {hayMba && (
+          <button
+            class="chip chip--mba"
+            type="button"
+            id="filtro-mba"
+            aria-pressed="false"
+            title="Muestra solo los cursos del MBA (se combina con el área elegida)"
+          >🎓 MBA</button>
+        )}
         {areas.map((area) => (
           <button class="chip" type="button" data-area={area}>{area}</button>
         ))}
@@ -148,6 +158,20 @@ const total = cursos.length;
     color: var(--color-ambar-oscuro);
   }
 
+  /* Filtro MBA: es un interruptor aparte que se combina con el área. */
+  .chip--mba {
+    font-weight: 600;
+    border-style: dashed;
+    border-color: var(--color-ambar-oscuro);
+    color: var(--color-ambar-oscuro);
+  }
+  .chip--mba[aria-pressed='true'] {
+    background: var(--color-ambar-oscuro);
+    border-style: solid;
+    border-color: var(--color-ambar-oscuro);
+    color: #fff;
+  }
+
   .filtros--profesor {
     align-items: center;
     gap: 0.75rem;
@@ -198,12 +222,14 @@ const total = cursos.length;
 <script>
   // Filtrado 100% client-side sobre las tarjetas ya generadas.
   const input = document.getElementById('buscador-cursos') as HTMLInputElement | null;
-  const chips = Array.from(document.querySelectorAll<HTMLButtonElement>('.chip'));
+  const chips = Array.from(document.querySelectorAll<HTMLButtonElement>('.chip[data-area]'));
+  const chipMba = document.getElementById('filtro-mba') as HTMLButtonElement | null;
   const selectProfesor = document.getElementById('filtro-profesor') as HTMLSelectElement | null;
   const items = Array.from(document.querySelectorAll<HTMLLIElement>('#cursos-grid > li'));
   const sinResultados = document.getElementById('sin-resultados');
 
   let areaActiva = '';
+  let soloMba = false;
 
   function normalizar(texto: string): string {
     return texto.toLowerCase().normalize('NFD').replace(/[̀-ͯ]/g, '');
@@ -220,12 +246,15 @@ const total = cursos.length;
       const titulo = normalizar(card.dataset.titulo ?? '');
       const area = card.dataset.area ?? '';
       const prof = card.dataset.profesor ?? '';
+      const esMba = card.dataset.mba === 'true';
 
       const coincideTexto = q === '' || titulo.includes(q);
       const coincideArea = areaActiva === '' || area === areaActiva;
       const coincideProfesor = profesor === '' || prof === profesor;
 
-      const mostrar = coincideTexto && coincideArea && coincideProfesor;
+      const coincideMba = !soloMba || esMba;
+
+      const mostrar = coincideTexto && coincideArea && coincideProfesor && coincideMba;
       li.hidden = !mostrar;
       if (mostrar) visibles++;
     }
@@ -234,6 +263,11 @@ const total = cursos.length;
   }
 
   input?.addEventListener('input', aplicarFiltros);
+  chipMba?.addEventListener('click', () => {
+    soloMba = !soloMba;
+    chipMba.setAttribute('aria-pressed', String(soloMba));
+    aplicarFiltros();
+  });
   selectProfesor?.addEventListener('change', aplicarFiltros);
   chips.forEach((chip) => {
     chip.addEventListener('click', () => {

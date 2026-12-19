@@ -6,5 +6,6 @@
   "titulo": "Gestión de los Procesos del Negocio",
   "descripcion": "Aprenderás a mejorar cómo trabaja una empresa: ver sus procesos, encontrar qué falla y arreglarlo para que los clientes queden satisfechos y la empresa funcione mejor.",
   "ciclo": "MBA - Ciclo II",
-  "icono": "settings"
+  "icono": "settings",
+  "mba": true
 }
